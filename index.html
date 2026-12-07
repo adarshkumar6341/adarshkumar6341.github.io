@@ -1411,6 +1411,68 @@
                 </a>
             </div>
 
+            <!-- Visitor Count & Analytics Tracker -->
+            <div id="visitor-analytics-panel" class="mt-8 rounded-2xl border border-emeraldAccent/35 bg-surface p-6 sm:p-7 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)]">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-hairline pb-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-emeraldAccent">
+                            <span class="h-2 w-2 rounded-full bg-emeraldAccent animate-pulse"></span>
+                            <span>Portfolio Visitor Count &amp; Analytics</span>
+                        </div>
+                        <h2 class="mt-1 text-lg sm:text-xl font-bold text-offwhite">Traffic, Section Engagement &amp; Visit Log</h2>
+                        <p class="mt-0.5 text-xs text-muted">Automatically records visits, section views, essay reads, and checkout clicks across sessions on this browser.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="export-analytics-json-btn" type="button" class="rounded-xl border border-hairline bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-offwhite transition-colors hover:border-emeraldAccent/50 hover:text-emeraldAccent">Export JSON</button>
+                        <button id="export-analytics-csv-btn" type="button" class="rounded-xl border border-hairline bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-offwhite transition-colors hover:border-emeraldAccent/50 hover:text-emeraldAccent">Export CSV</button>
+                        <button id="reset-analytics-btn" type="button" class="rounded-xl border border-hairline bg-white px-3 py-1.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-rose-400 hover:text-rose-700">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Summary KPI Cards -->
+                <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
+                    <div class="rounded-xl border border-hairline bg-white p-4">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Total Page Views</span>
+                        <p id="stat-total-views" class="mt-1 font-mono text-2xl font-bold text-emeraldAccent">0</p>
+                        <span class="font-mono text-[10px] text-muted">All route visits</span>
+                    </div>
+                    <div class="rounded-xl border border-hairline bg-white p-4">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Recorded Sessions</span>
+                        <p id="stat-total-sessions" class="mt-1 font-mono text-2xl font-bold text-offwhite">0</p>
+                        <span class="font-mono text-[10px] text-muted">Browser sessions</span>
+                    </div>
+                    <div class="rounded-xl border border-hairline bg-white p-4">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Notes Opened</span>
+                        <p id="stat-essays-opened" class="mt-1 font-mono text-2xl font-bold text-goldAccent">0</p>
+                        <span class="font-mono text-[10px] text-muted">Essays &amp; vlogs</span>
+                    </div>
+                    <div class="rounded-xl border border-hairline bg-white p-4">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Checkout Opens</span>
+                        <p id="stat-checkouts-opened" class="mt-1 font-mono text-2xl font-bold text-emeraldAccent">0</p>
+                        <span class="font-mono text-[10px] text-muted">Booking drawer clicks</span>
+                    </div>
+                </div>
+
+                <!-- Section Breakdown + Recent Activity -->
+                <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-12">
+                    <div class="lg:col-span-5 rounded-xl border border-hairline bg-white p-4">
+                        <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-offwhite mb-3">Views by Section</h3>
+                        <div id="analytics-section-breakdown" class="space-y-2.5 text-xs"></div>
+                    </div>
+                    <div class="lg:col-span-7 rounded-xl border border-hairline bg-white p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-offwhite">Recent Visit &amp; Event Log</h3>
+                            <span id="analytics-visitor-id" class="font-mono text-[10px] text-muted">Visitor ID: ...</span>
+                        </div>
+                        <div id="analytics-recent-log" class="max-h-48 overflow-y-auto divide-y divide-hairline/70 text-xs"></div>
+                    </div>
+                </div>
+
+                <p class="mt-4 font-mono text-[10px] text-muted/85">
+                    Note: Client-side analytics stores visit counts and event timestamps in this browser. For global multi-user analytics across all visitors worldwide, you can also connect an external analytics endpoint or counter API.
+                </p>
+            </div>
+
             <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-6">
                 <a href="#writing" data-route="writing" class="nav-trigger inline-flex items-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 text-xs sm:text-sm font-medium text-offwhite transition-colors hover:bg-elevated">
                     <svg aria-hidden="true" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" /></svg>
@@ -1586,7 +1648,11 @@
     <footer class="border-t border-hairline/80 bg-surface/40">
         <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-6 sm:flex-row">
             <p class="font-mono text-xs text-muted">© 2026 Adarsh Kumar • ISI Kolkata • IISER Mohali</p>
-            <p class="font-mono text-[11px] text-muted/70">Statistics · Mathematics · Quantitative Markets</p>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] text-muted/80">
+                <span>Visits: <strong id="footer-visit-count" class="text-emeraldAccent">0</strong></span>
+                <span>•</span>
+                <span>Statistics · Mathematics · Quantitative Markets</span>
+            </div>
         </div>
     </footer>
 
@@ -2458,6 +2524,237 @@
                     document.body.removeChild(tempInput);
                 });
             }
+
+            // Visitor Count & Analytics Engine
+            const ANALYTICS_STORAGE_KEY = 'adarsh_portfolio_analytics_v1';
+            const SESSION_FLAG_KEY = 'adarsh_portfolio_session_v1';
+            const VISITOR_ID_KEY = 'adarsh_portfolio_visitor_id_v1';
+
+            function getOrCreateVisitorId() {
+                try {
+                    let vid = localStorage.getItem(VISITOR_ID_KEY);
+                    if (!vid) {
+                        vid = 'AK-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+                        localStorage.setItem(VISITOR_ID_KEY, vid);
+                    }
+                    return vid;
+                } catch (e) {
+                    return 'AK-LOCAL';
+                }
+            }
+
+            function loadAnalyticsData() {
+                const defaultData = {
+                    totalViews: 0,
+                    totalSessions: 0,
+                    essaysOpened: 0,
+                    checkoutsOpened: 0,
+                    sections: {
+                        about: 0,
+                        education: 0,
+                        services: 0,
+                        trading: 0,
+                        writing: 0,
+                        connect: 0
+                    },
+                    events: []
+                };
+                try {
+                    const raw = localStorage.getItem(ANALYTICS_STORAGE_KEY);
+                    if (!raw) return defaultData;
+                    const parsed = JSON.parse(raw);
+                    return {
+                        ...defaultData,
+                        ...parsed,
+                        sections: { ...defaultData.sections, ...(parsed.sections || {}) },
+                        events: Array.isArray(parsed.events) ? parsed.events : []
+                    };
+                } catch (e) {
+                    return defaultData;
+                }
+            }
+
+            function saveAnalyticsData(data) {
+                try {
+                    localStorage.setItem(ANALYTICS_STORAGE_KEY, JSON.stringify(data));
+                } catch (e) {}
+            }
+
+            let analyticsState = loadAnalyticsData();
+            const visitorId = getOrCreateVisitorId();
+
+            try {
+                if (!sessionStorage.getItem(SESSION_FLAG_KEY)) {
+                    sessionStorage.setItem(SESSION_FLAG_KEY, '1');
+                    analyticsState.totalSessions += 1;
+                    analyticsState.events.unshift({
+                        time: new Date().toLocaleString(),
+                        type: 'Session',
+                        detail: 'New visitor session started',
+                        referrer: document.referrer || 'Direct'
+                    });
+                    saveAnalyticsData(analyticsState);
+                }
+            } catch (e) {}
+
+            function recordAnalyticsEvent(type, detail, routeForSection = null) {
+                if (type === 'Page View') {
+                    analyticsState.totalViews += 1;
+                    if (routeForSection && Object.prototype.hasOwnProperty.call(analyticsState.sections, routeForSection)) {
+                        analyticsState.sections[routeForSection] += 1;
+                    }
+                } else if (type === 'Essay Read') {
+                    analyticsState.essaysOpened += 1;
+                } else if (type === 'Checkout Open') {
+                    analyticsState.checkoutsOpened += 1;
+                }
+
+                analyticsState.events.unshift({
+                    time: new Date().toLocaleString(),
+                    type,
+                    detail,
+                    referrer: document.referrer || 'Direct'
+                });
+                if (analyticsState.events.length > 60) {
+                    analyticsState.events = analyticsState.events.slice(0, 60);
+                }
+                saveAnalyticsData(analyticsState);
+                renderAnalyticsDashboard();
+            }
+
+            function renderAnalyticsDashboard() {
+                const totalViewsEl = document.getElementById('stat-total-views');
+                const totalSessionsEl = document.getElementById('stat-total-sessions');
+                const essaysOpenedEl = document.getElementById('stat-essays-opened');
+                const checkoutsOpenedEl = document.getElementById('stat-checkouts-opened');
+                const footerVisitEl = document.getElementById('footer-visit-count');
+                const visitorIdEl = document.getElementById('analytics-visitor-id');
+                const breakdownEl = document.getElementById('analytics-section-breakdown');
+                const logEl = document.getElementById('analytics-recent-log');
+
+                if (totalViewsEl) totalViewsEl.textContent = String(analyticsState.totalViews);
+                if (totalSessionsEl) totalSessionsEl.textContent = String(analyticsState.totalSessions);
+                if (essaysOpenedEl) essaysOpenedEl.textContent = String(analyticsState.essaysOpened);
+                if (checkoutsOpenedEl) checkoutsOpenedEl.textContent = String(analyticsState.checkoutsOpened);
+                if (footerVisitEl) footerVisitEl.textContent = String(analyticsState.totalViews);
+                if (visitorIdEl) visitorIdEl.textContent = 'Visitor ID: ' + visitorId;
+
+                if (breakdownEl) {
+                    const maxVal = Math.max(1, ...Object.values(analyticsState.sections));
+                    breakdownEl.innerHTML = validRoutes.map(r => {
+                        const count = analyticsState.sections[r] || 0;
+                        const pct = Math.round((count / maxVal) * 100);
+                        return `
+                            <div>
+                                <div class="flex items-center justify-between font-mono text-[11px] mb-1">
+                                    <span class="capitalize text-offwhite">#${r}</span>
+                                    <span class="text-emeraldAccent font-semibold">${count}</span>
+                                </div>
+                                <div class="h-1.5 w-full overflow-hidden rounded-full bg-elevated">
+                                    <div class="h-full rounded-full bg-emerald-700 transition-all duration-300" style="width:${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                if (logEl) {
+                    if (!analyticsState.events.length) {
+                        logEl.innerHTML = '<p class="py-4 text-muted font-mono text-[11px]">No events recorded yet.</p>';
+                    } else {
+                        logEl.innerHTML = analyticsState.events.slice(0, 12).map(ev => `
+                            <div class="py-2 flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-emeraldAccent">${ev.type}</span>
+                                    <p class="truncate text-xs text-offwhite">${ev.detail}</p>
+                                </div>
+                                <span class="shrink-0 font-mono text-[10px] text-muted">${ev.time}</span>
+                            </div>
+                        `).join('');
+                    }
+                }
+            }
+
+            recordAnalyticsEvent('Page View', `Opened #${initial.route}${initial.slug ? '/' + initial.slug : ''}`, initial.route);
+
+            const origSetActiveView = setActiveView;
+            setActiveView = function(routeName, updateHash = true, essaySlug = null) {
+                origSetActiveView(routeName, updateHash, essaySlug);
+                const targetRoute = validRoutes.includes(routeName) ? routeName : 'about';
+                if (!firstRender) {
+                    recordAnalyticsEvent('Page View', `Navigated to #${targetRoute}${essaySlug ? '/' + essaySlug : ''}`, targetRoute);
+                }
+            };
+
+            const origOpenEssayReader = openEssayReader;
+            openEssayReader = function(slug, updateHash = true) {
+                const post = POSTS_BY_SLUG[slug];
+                origOpenEssayReader(slug, updateHash);
+                if (post) {
+                    recordAnalyticsEvent('Essay Read', `Opened "${post.title}"`);
+                }
+            };
+
+            const origOpenPaymentDrawer = openPaymentDrawer;
+            openPaymentDrawer = function(serviceName = 'Research Methodology & Support', price = '4999') {
+                origOpenPaymentDrawer(serviceName, price);
+                recordAnalyticsEvent('Checkout Open', `Opened checkout for ${serviceName} (₹${Number(price).toLocaleString('en-IN')})`);
+            };
+
+            const exportJsonBtn = document.getElementById('export-analytics-json-btn');
+            if (exportJsonBtn) {
+                exportJsonBtn.addEventListener('click', () => {
+                    const blob = new Blob([JSON.stringify({ visitorId, ...analyticsState }, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'adarsh-portfolio-analytics.json';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+            }
+
+            const exportCsvBtn = document.getElementById('export-analytics-csv-btn');
+            if (exportCsvBtn) {
+                exportCsvBtn.addEventListener('click', () => {
+                    const rows = [
+                        ['Time', 'Event Type', 'Detail', 'Referrer'],
+                        ...analyticsState.events.map(e => [
+                            `"${String(e.time || '').replace(/"/g, '""')}"`,
+                            `"${String(e.type || '').replace(/"/g, '""')}"`,
+                            `"${String(e.detail || '').replace(/"/g, '""')}"`,
+                            `"${String(e.referrer || 'Direct').replace(/"/g, '""')}"`
+                        ])
+                    ];
+                    const csv = rows.map(r => r.join(',')).join('\n');
+                    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'adarsh-portfolio-analytics.csv';
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+            }
+
+            const resetAnalyticsBtn = document.getElementById('reset-analytics-btn');
+            if (resetAnalyticsBtn) {
+                resetAnalyticsBtn.addEventListener('click', () => {
+                    if (!confirm('Reset all recorded visitor counts and analytics logs in this browser?')) return;
+                    analyticsState = {
+                        totalViews: 0,
+                        totalSessions: 0,
+                        essaysOpened: 0,
+                        checkoutsOpened: 0,
+                        sections: { about: 0, education: 0, services: 0, trading: 0, writing: 0, connect: 0 },
+                        events: []
+                    };
+                    saveAnalyticsData(analyticsState);
+                    renderAnalyticsDashboard();
+                });
+            }
+
+            renderAnalyticsDashboard();
         });
     </script>
 </body>
