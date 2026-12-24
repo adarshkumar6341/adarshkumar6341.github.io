@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#FCFCFD">
+    <meta name="theme-color" content="#080A09">
     <meta name="author" content="Adarsh Kumar">
     <title>Adarsh Kumar — Statistician, macOS Builder &amp; Market Educator</title>
     <meta name="description" content="Adarsh Kumar — PGDSMA (ISI Kolkata), BS-MS Mathematics (IISER Mohali). OBS + YouTube Live setups, custom native macOS apps, statistical consulting, and structured options education.">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFFFF'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23E2E8F0' stroke-width='2'/%3E%3Ccircle cx='50' cy='14' r='4' fill='%23059669'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%230F172A' letter-spacing='1'%3EAK%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080A09'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2327272A' stroke-width='2'/%3E%3Ccircle cx='50' cy='14' r='4' fill='%2334D399'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23F4F4F0' letter-spacing='1'%3EAK%3C/text%3E%3C/svg%3E">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Adarsh Kumar — Statistician, macOS Builder &amp; Market Educator">
@@ -60,7 +60,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -68,376 +68,435 @@
             theme: {
                 extend: {
                     fontFamily: {
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
-                        paper: '#FCFCFD',
-                        surface: '#F8FAFC',
-                        elevated: '#F1F5F9',
-                        line: '#E2E8F0',
-                        ink: '#0F172A',
-                        muted: '#475569',
-                        brand: '#047857',
-                        gold: '#B45309',
+                        bg: '#080A09',
+                        card: '#0E1211',
+                        cardHi: '#131917',
+                        hair: '#1E2724',
+                        ivory: '#F4F4F0',
+                        mist: '#A0A9A5',
+                        dim: '#6E7874',
+                        mint: '#34D399',
+                        amber: '#F59E0B',
                     }
                 }
             }
         }
     </script>
     <style>
+        body {
+            background-color: #080A09;
+            color: #F4F4F0;
+            background-image:
+                radial-gradient(ellipse 70% 42% at 72% 0%, rgba(16, 185, 129, 0.13), transparent 70%),
+                radial-gradient(ellipse 45% 35% at 15% 8%, rgba(245, 158, 11, 0.05), transparent 70%);
+            background-repeat: no-repeat;
+        }
+        .hero-grid {
+            background-image:
+                linear-gradient(to right, rgba(255,255,255,0.032) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.032) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+        }
+        .editorial-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.032) 0%, rgba(255,255,255,0.012) 100%);
+            border: 1px solid rgba(255,255,255,0.085);
+            transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
+        }
+        .editorial-card:hover {
+            border-color: rgba(52,211,153,0.42);
+            background: linear-gradient(180deg, rgba(52,211,153,0.055) 0%, rgba(255,255,255,0.02) 100%);
+        }
+        .featured-card {
+            background: linear-gradient(180deg, rgba(16,185,129,0.095) 0%, rgba(14,18,17,0.96) 100%);
+            border: 1px solid rgba(52,211,153,0.48);
+            box-shadow: 0 24px 60px -30px rgba(16,185,129,0.35);
+        }
         .drawer-backdrop {
-            position: fixed; inset: 0; background: rgba(15,23,42,.48);
-            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+            position: fixed; inset: 0; background: rgba(0,0,0,.68);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility .24s ease; z-index: 60;
         }
         .drawer-backdrop.open { opacity: 1; visibility: visible; }
         .drawer-panel {
-            position: fixed; top: 0; right: 0; width: 100%; max-width: 560px; height: 100dvh;
-            background: #FFFFFF; border-left: 1px solid #E2E8F0;
-            box-shadow: -20px 0 48px rgba(15,23,42,.15);
+            position: fixed; top: 0; right: 0; width: 100%; max-width: 540px; height: 100dvh;
+            background: #0C100F; border-left: 1px solid rgba(255,255,255,0.1);
+            box-shadow: -24px 0 60px rgba(0,0,0,.65);
             transform: translateX(100%); transition: transform .3s cubic-bezier(.16,1,.3,1);
             z-index: 70; display: flex; flex-direction: column;
         }
         .drawer-panel.open { transform: translateX(0); }
-        .reader-prose p { margin-bottom: 1.25rem; line-height: 1.78; color: #334155; font-size: .98rem; }
-        .reader-prose h3 { font-size: 1.12rem; font-weight: 700; color: #0F172A; margin: 1.75rem 0 .6rem; }
-        .reader-prose blockquote { border-left: 3px solid #B45309; padding-left: 1rem; margin: 1.4rem 0; color: #475569; font-style: italic; }
-        .reader-prose ul { list-style: disc; padding-left: 1.3rem; margin-bottom: 1.2rem; color: #334155; }
+        .reader-prose p { margin-bottom: 1.3rem; line-height: 1.82; color: #C5CCC9; font-size: .98rem; }
+        .reader-prose h3 { font-family: "Instrument Serif", Georgia, serif; font-size: 1.65rem; font-weight: 400; letter-spacing: -.01em; color: #F4F4F0; margin: 1.9rem 0 .6rem; }
+        .reader-prose blockquote { border-left: 2px solid #F59E0B; padding-left: 1.1rem; margin: 1.5rem 0; color: #E2D5B7; font-style: italic; font-size: 1.05rem; }
+        .reader-prose ul { list-style: disc; padding-left: 1.3rem; margin-bottom: 1.2rem; color: #C5CCC9; }
+        .portrait-frame::after {
+            content: ""; position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 58%, rgba(8,10,9,0.85) 100%);
+            pointer-events: none;
+        }
+        .section-rule {
+            border-top: 1px solid rgba(255,255,255,0.075);
+        }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto !important; }
             *, *::before, *::after { transition-duration: .01ms !important; }
         }
     </style>
 </head>
-<body class="bg-paper text-ink antialiased selection:bg-emerald-100 selection:text-emerald-900">
+<body class="font-sans antialiased overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-100">
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <header class="sticky top-0 z-50 border-b border-white/[0.07] bg-bg/80 backdrop-blur-xl">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3.5">
-            <a href="#top" class="flex items-center gap-2.5">
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-gold/40 bg-surface font-mono text-xs font-semibold text-ink">AK</span>
-                <span class="text-sm font-semibold tracking-tight text-ink">Adarsh Kumar</span>
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-mint/35 bg-mint/[0.08] font-mono text-xs font-semibold text-mint transition-colors group-hover:bg-mint/[0.15]">AK</span>
+                <span class="text-sm font-medium tracking-tight text-ivory">Adarsh Kumar</span>
             </a>
 
-            <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1 text-sm font-medium text-muted">
-                <a href="#work" class="rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-ink transition-colors">Work</a>
-                <a href="#services" class="rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-ink transition-colors">Services</a>
-                <a href="#kits" class="rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-ink transition-colors">Kits</a>
-                <a href="#writing" class="rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-ink transition-colors">Writing</a>
-                <a href="#contact" class="rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-ink transition-colors">Contact</a>
+            <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1 font-mono text-[12px] text-mist">
+                <a href="#services" class="rounded-lg px-3 py-1.5 hover:bg-white/[0.05] hover:text-ivory transition-colors">Services</a>
+                <a href="#kits" class="rounded-lg px-3 py-1.5 hover:bg-white/[0.05] hover:text-ivory transition-colors">Kits</a>
+                <a href="#work" class="rounded-lg px-3 py-1.5 hover:bg-white/[0.05] hover:text-ivory transition-colors">Work</a>
+                <a href="#writing" class="rounded-lg px-3 py-1.5 hover:bg-white/[0.05] hover:text-ivory transition-colors">Writing</a>
+                <a href="#contact" class="rounded-lg px-3 py-1.5 hover:bg-white/[0.05] hover:text-ivory transition-colors">Contact</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="#services" class="rounded-xl bg-ink px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-slate-800">
+                <a href="#services" class="rounded-full bg-ivory px-4 py-1.5 text-xs font-semibold text-bg transition-transform hover:bg-white active:scale-[0.98]">
                     Hire Me →
                 </a>
-                <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden rounded-lg border border-line bg-surface p-2 text-muted">
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden rounded-lg border border-white/10 bg-white/[0.03] p-2 text-mist">
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden border-t border-line bg-surface px-6 py-3 md:hidden">
-            <nav class="flex flex-col gap-1 text-sm font-medium text-muted">
-                <a href="#work" class="mobile-link rounded-lg px-3 py-2 hover:bg-elevated hover:text-ink">Work</a>
-                <a href="#services" class="mobile-link rounded-lg px-3 py-2 hover:bg-elevated hover:text-ink">Services</a>
-                <a href="#kits" class="mobile-link rounded-lg px-3 py-2 hover:bg-elevated hover:text-ink">Digital Kits</a>
-                <a href="#education" class="mobile-link rounded-lg px-3 py-2 hover:bg-elevated hover:text-ink">Education</a>
-                <a href="#writing" class="mobile-link rounded-lg px-3 py-2 hover:bg-elevated hover:text-ink">Writing</a>
-                <a href="#contact" class="mobile-link rounded-lg px-3 py-2 hover:bg-elevated hover:text-ink">Contact</a>
+        <div id="mobile-menu" class="hidden border-t border-white/[0.07] bg-card px-6 py-3 md:hidden">
+            <nav class="flex flex-col gap-1 font-mono text-xs text-mist">
+                <a href="#services" class="mobile-link rounded-lg px-3 py-2 hover:bg-white/[0.05] hover:text-ivory">Services</a>
+                <a href="#kits" class="mobile-link rounded-lg px-3 py-2 hover:bg-white/[0.05] hover:text-ivory">Digital Kits</a>
+                <a href="#work" class="mobile-link rounded-lg px-3 py-2 hover:bg-white/[0.05] hover:text-ivory">Work</a>
+                <a href="#education" class="mobile-link rounded-lg px-3 py-2 hover:bg-white/[0.05] hover:text-ivory">Credentials</a>
+                <a href="#writing" class="mobile-link rounded-lg px-3 py-2 hover:bg-white/[0.05] hover:text-ivory">Writing</a>
+                <a href="#contact" class="mobile-link rounded-lg px-3 py-2 hover:bg-white/[0.05] hover:text-ivory">Contact</a>
             </nav>
         </div>
     </header>
 
-    <main id="top" class="mx-auto max-w-5xl px-6">
+    <main id="top" class="relative mx-auto max-w-5xl px-6">
 
         <!-- HERO -->
-        <section class="py-14 sm:py-20 border-b border-line">
-            <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-center">
-                <div class="md:col-span-8">
-                    <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[11px] font-medium text-brand">
-                        <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
-                        ISI Kolkata · IISER Mohali · Available for projects &amp; setups
+        <section class="relative py-16 sm:py-24">
+            <div class="hero-grid pointer-events-none absolute left-1/2 top-0 h-full w-screen -translate-x-1/2 -z-10"></div>
+
+            <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-center">
+                <div class="md:col-span-7">
+                    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/25 bg-mint/[0.07] px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-mint">
+                        <span class="h-1.5 w-1.5 rounded-full bg-mint shadow-[0_0_8px_#34D399]"></span>
+                        ISI Kolkata · IISER Mohali · Open for select projects
                     </div>
 
-                    <h1 class="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
-                        Statistician, macOS Builder &amp; Market Educator.
+                    <h1 class="font-serif text-5xl leading-[1.03] tracking-[-0.02em] text-ivory sm:text-6xl lg:text-[4.75rem]">
+                        Precision in <span class="italic text-mint">math,</span><br>
+                        software &amp; <span class="italic text-ivory/85">markets.</span>
                     </h1>
-                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
-                        I help researchers, creators, and founders get real work done — through <strong class="font-semibold text-ink">reproducible statistical consulting</strong>, <strong class="font-semibold text-ink">clean native macOS utilities</strong>, and <strong class="font-semibold text-ink">studio-grade OBS live setups</strong>.
+
+                    <p class="mt-6 max-w-xl text-[15px] sm:text-base leading-[1.7] text-mist">
+                        I'm <strong class="font-medium text-ivory">Adarsh Kumar</strong> — helping researchers, creators, and founders solve hard problems with <span class="text-ivory">statistical consulting</span>, <span class="text-ivory">native macOS tools</span>, and <span class="text-ivory">studio-clean OBS live setups</span>.
                     </p>
 
-                    <div class="mt-7 flex flex-wrap gap-3">
-                        <a href="#services" class="inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">
-                            <span>View Services &amp; Pricing</span>
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <a href="#services" class="inline-flex items-center gap-2 rounded-full bg-ivory px-6 py-3 text-sm font-semibold text-bg transition-colors hover:bg-white">
+                            <span>View Services</span>
                             <span aria-hidden="true">→</span>
                         </a>
-                        <a href="#kits" class="inline-flex items-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-brand/50 hover:text-brand">
-                            <span>Digital Kits (From ₹299)</span>
+                        <a href="#kits" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-ivory transition-colors hover:border-mint/50 hover:text-mint">
+                            <span>Digital Kits · From ₹299</span>
                         </a>
                     </div>
 
-                    <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
-                        <a href="https://github.com/adarshkumar6341" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub ↗</a>
-                        <a href="https://www.youtube.com/channel/UCkim_bo_hwQniiegkRzhzmA" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition-colors">YouTube · TradeCraft ↗</a>
-                        <a href="https://adarshkumar6341.github.io/dev-portfolio/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Dev Portfolio ↗</a>
-                        <a href="https://t.me/ADARSHKUMAR6341" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">Telegram ↗</a>
-                        <a href="https://x.com/adarsh6340" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">X ↗</a>
+                    <div class="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.07] pt-5 font-mono text-[11px] text-dim">
+                        <a href="https://github.com/adarshkumar6341" target="_blank" rel="noopener noreferrer" class="hover:text-ivory transition-colors">GitHub ↗</a>
+                        <a href="https://www.youtube.com/channel/UCkim_bo_hwQniiegkRzhzmA" target="_blank" rel="noopener noreferrer" class="hover:text-mint transition-colors">TradeCraft YouTube ↗</a>
+                        <a href="https://adarshkumar6341.github.io/dev-portfolio/" target="_blank" rel="noopener noreferrer" class="hover:text-ivory transition-colors">Dev Portfolio ↗</a>
+                        <a href="https://t.me/ADARSHKUMAR6341" target="_blank" rel="noopener noreferrer" class="hover:text-ivory transition-colors">Telegram ↗</a>
+                        <a href="https://x.com/adarsh6340" target="_blank" rel="noopener noreferrer" class="hover:text-ivory transition-colors">X ↗</a>
                     </div>
                 </div>
 
-                <div class="md:col-span-4 flex justify-center md:justify-end">
-                    <div class="relative w-56 sm:w-64 overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_20px_45px_-20px_rgba(15,23,42,0.22)]">
-                        <img src="portrait.png" alt="Adarsh Kumar" class="aspect-[4/5] w-full object-cover object-top">
+                <div class="md:col-span-5 flex justify-center md:justify-end">
+                    <div class="relative w-64 sm:w-72 md:w-80">
+                        <div class="absolute -inset-3 rounded-[28px] bg-gradient-to-tr from-mint/20 via-transparent to-amber/10 blur-2xl -z-10"></div>
+                        <div class="portrait-frame relative overflow-hidden rounded-[24px] border border-white/[0.12] bg-[#0B0D0C]">
+                            <img src="portrait.png" alt="Adarsh Kumar" class="aspect-[4/5] w-full object-cover object-top">
+                            <div class="absolute bottom-4 left-4 right-4 z-10 flex items-end justify-between">
+                                <div>
+                                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-mint">Founder · TradeCraft</p>
+                                    <p class="text-xs text-ivory/90">Statistician &amp; macOS Builder</p>
+                                </div>
+                                <span class="rounded-md border border-white/15 bg-black/55 px-2 py-0.5 font-mono text-[10px] text-mist backdrop-blur-sm">IST</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SERVICES (3 CLEAN FIXED OFFERS) -->
-        <section id="services" class="py-16 border-b border-line scroll-mt-16">
-            <div class="mb-8 flex flex-wrap items-end justify-between gap-3">
+        <!-- SERVICES -->
+        <section id="services" class="section-rule py-20 scroll-mt-16">
+            <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-brand">Services · Fixed Transparent Pricing</p>
-                    <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">How We Can Work Together</h2>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-mint">01 · Services</p>
+                    <h2 class="mt-2 font-serif text-4xl tracking-[-0.015em] text-ivory sm:text-5xl">Fixed scope. <span class="italic text-mist">Zero guesswork.</span></h2>
                 </div>
-                <p class="font-mono text-xs text-muted">UPI &amp; direct WhatsApp confirmation · replies within 24 hrs</p>
+                <p class="font-mono text-[11px] text-dim">Direct UPI &amp; WhatsApp · reply within 24 hrs</p>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
                 <!-- Offer 1 -->
-                <article class="flex flex-col justify-between rounded-2xl border-2 border-brand/45 bg-surface p-6 shadow-[0_12px_30px_-16px_rgba(4,120,87,0.22)]">
+                <article class="featured-card flex flex-col justify-between rounded-2xl p-6">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-brand">Most Popular</span>
-                            <span class="rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-medium text-brand">60–90 min live</span>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-mint">Most Popular</span>
+                            <span class="rounded-full border border-mint/30 bg-mint/10 px-2.5 py-0.5 font-mono text-[10px] text-mint">60–90 min</span>
                         </div>
-                        <h3 class="mt-3 text-lg font-bold text-ink">OBS + YouTube Live Setup (Mac)</h3>
-                        <p class="mt-2 font-mono text-3xl font-bold text-ink">₹2,999 <span class="text-xs font-normal text-muted">/ $39</span></p>
-                        <p class="mt-2 text-sm text-muted">Complete 1-on-1 screen-share setup so your Mac records &amp; streams cleanly — even on 1 screen.</p>
-                        <ul class="mt-5 space-y-2 border-t border-line pt-4 text-xs sm:text-sm text-muted">
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>Tuned 1440p30 / 1080p60 Apple VT encoder</span></li>
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>No-feedback mic chain (RNNoise, Gate, Limiter)</span></li>
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>4 scenes + <strong>OBS Float</strong> pill &amp; LED-off lock</span></li>
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>Auto ~60% post-recording HEVC compressor</span></li>
+                        <h3 class="mt-4 font-serif text-3xl leading-tight text-ivory">OBS + YouTube Live Setup</h3>
+                        <p class="mt-3 flex items-baseline gap-2">
+                            <span class="font-mono text-3xl font-semibold text-ivory">₹2,999</span>
+                            <span class="font-mono text-xs text-dim">/ $39</span>
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-mist">1-on-1 screen-share tuning so your Mac records &amp; streams like a studio — even on 1 screen.</p>
+                        <ul class="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-xs sm:text-[13px] text-ivory/80">
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>1440p30 / 1080p60 Apple VT tuning</span></li>
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>Zero-feedback mic chain (RNNoise, Gate, Limiter)</span></li>
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>4 scenes + <strong class="font-medium text-ivory">OBS Float</strong> pill &amp; LED-off lock</span></li>
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>Auto ~60% post-recording HEVC archiver</span></li>
                         </ul>
                     </div>
-                    <button type="button" data-item="OBS + YouTube Live Setup (Mac)" data-price="2999" class="buy-btn mt-6 w-full rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">
-                        Book Setup (₹2,999) →
+                    <button type="button" data-item="OBS + YouTube Live Setup (Mac)" data-price="2999" class="buy-btn mt-7 w-full rounded-full bg-ivory px-4 py-3 text-xs font-semibold text-bg transition-colors hover:bg-white">
+                        Book Setup · ₹2,999 →
                     </button>
                 </article>
 
                 <!-- Offer 2 -->
-                <article class="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-slate-300">
+                <article class="editorial-card flex flex-col justify-between rounded-2xl p-6">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-gold">Adarsh Analytics</span>
-                            <span class="rounded-md bg-elevated px-2 py-0.5 font-mono text-[10px] text-muted">3–7 days</span>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber">Adarsh Analytics</span>
+                            <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-dim">3–7 days</span>
                         </div>
-                        <h3 class="mt-3 text-lg font-bold text-ink">Statistical Consulting &amp; Research</h3>
-                        <p class="mt-2 font-mono text-3xl font-bold text-ink">₹4,999 <span class="text-xs font-normal text-muted">starting</span></p>
-                        <p class="mt-2 text-sm text-muted">Rigorous quantitative analysis, thesis/PhD methodology review, and reproducible code grounded in ISI Kolkata training.</p>
-                        <ul class="mt-5 space-y-2 border-t border-line pt-4 text-xs sm:text-sm text-muted">
-                            <li class="flex gap-2"><span class="text-gold">✓</span><span>Research design, sampling &amp; hypothesis tests</span></li>
-                            <li class="flex gap-2"><span class="text-gold">✓</span><span>Regression, forecasting &amp; time-series models</span></li>
-                            <li class="flex gap-2"><span class="text-gold">✓</span><span>Clean Python/R scripts + written report</span></li>
-                            <li class="flex gap-2"><span class="text-gold">✓</span><span>1 walkthrough call included</span></li>
+                        <h3 class="mt-4 font-serif text-3xl leading-tight text-ivory">Statistical &amp; Research Consulting</h3>
+                        <p class="mt-3 flex items-baseline gap-2">
+                            <span class="font-mono text-3xl font-semibold text-ivory">₹4,999</span>
+                            <span class="font-mono text-xs text-dim">starting</span>
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-mist">Quantitative analysis, thesis/PhD methodology review &amp; reproducible reports rooted in ISI Kolkata rigor.</p>
+                        <ul class="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-xs sm:text-[13px] text-ivory/80">
+                            <li class="flex gap-2.5"><span class="text-amber">—</span><span>Sampling, design &amp; hypothesis testing</span></li>
+                            <li class="flex gap-2.5"><span class="text-amber">—</span><span>Regression, forecasting &amp; time-series</span></li>
+                            <li class="flex gap-2.5"><span class="text-amber">—</span><span>Reproducible Python / R notebooks</span></li>
+                            <li class="flex gap-2.5"><span class="text-amber">—</span><span>Walkthrough call included</span></li>
                         </ul>
                     </div>
-                    <button type="button" data-item="Statistical Consulting & Research" data-price="4999" class="buy-btn mt-6 w-full rounded-xl border border-ink bg-white px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-elevated">
-                        Start Project (₹4,999) →
+                    <button type="button" data-item="Statistical Consulting & Research" data-price="4999" class="buy-btn mt-7 w-full rounded-full border border-white/20 bg-white/[0.04] px-4 py-3 text-xs font-semibold text-ivory transition-colors hover:border-amber/60 hover:text-amber">
+                        Start Project · ₹4,999 →
                     </button>
                 </article>
 
                 <!-- Offer 3 -->
-                <article class="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-slate-300">
+                <article class="editorial-card flex flex-col justify-between rounded-2xl p-6">
                     <div>
                         <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink">Engineering</span>
-                            <span class="rounded-md bg-elevated px-2 py-0.5 font-mono text-[10px] text-muted">3–10 days</span>
+                            <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-mist">Engineering</span>
+                            <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-dim">3–10 days</span>
                         </div>
-                        <h3 class="mt-3 text-lg font-bold text-ink">Custom macOS App &amp; Automation</h3>
-                        <p class="mt-2 font-mono text-3xl font-bold text-ink">₹6,999 <span class="text-xs font-normal text-muted">starting</span></p>
-                        <p class="mt-2 text-sm text-muted">Native Swift/AppKit menu bar utilities, floating controllers, or Python/ffmpeg pipelines built for your workflow.</p>
-                        <ul class="mt-5 space-y-2 border-t border-line pt-4 text-xs sm:text-sm text-muted">
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>Native Swift menu bar &amp; floating pill apps</span></li>
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>Video/audio automation (ffmpeg / OBS Lua)</span></li>
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>Local AI / Whisper voice workflows</span></li>
-                            <li class="flex gap-2"><span class="text-brand">✓</span><span>Clean source code delivered on GitHub</span></li>
+                        <h3 class="mt-4 font-serif text-3xl leading-tight text-ivory">Custom macOS App &amp; Automation</h3>
+                        <p class="mt-3 flex items-baseline gap-2">
+                            <span class="font-mono text-3xl font-semibold text-ivory">₹6,999</span>
+                            <span class="font-mono text-xs text-dim">starting</span>
+                        </p>
+                        <p class="mt-2.5 text-sm leading-relaxed text-mist">Lightweight native Swift menu bar apps, floating controllers, or Python/ffmpeg pipelines built to fit you.</p>
+                        <ul class="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-xs sm:text-[13px] text-ivory/80">
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>Native Swift / AppKit utilities</span></li>
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>ffmpeg, Python &amp; OBS Lua automation</span></li>
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>On-device Whisper / local AI helpers</span></li>
+                            <li class="flex gap-2.5"><span class="text-mint">—</span><span>Clean source delivered on GitHub</span></li>
                         </ul>
                     </div>
-                    <button type="button" data-item="Custom macOS App & Automation" data-price="6999" class="buy-btn mt-6 w-full rounded-xl border border-ink bg-white px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-elevated">
-                        Book Build (₹6,999) →
+                    <button type="button" data-item="Custom macOS App & Automation" data-price="6999" class="buy-btn mt-7 w-full rounded-full border border-white/20 bg-white/[0.04] px-4 py-3 text-xs font-semibold text-ivory transition-colors hover:border-mint/60 hover:text-mint">
+                        Book Build · ₹6,999 →
                     </button>
                 </article>
             </div>
 
-            <!-- Compact Retainer / Enterprise strip -->
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-white px-5 py-4 text-xs sm:text-sm">
-                <div class="text-muted">
-                    <strong class="text-ink">Need ongoing analytics?</strong> Monthly retainers available:
-                    <span class="font-mono text-ink">₹15k</span> (Basic) ·
-                    <span class="font-mono text-ink">₹35k</span> (Advanced) ·
-                    <span class="font-mono text-ink">₹75k</span> (Strategic) · Custom Enterprise.
-                </div>
-                <a href="https://wa.me/917979021873?text=Hi%20Adarsh%2C%20I%20would%20like%20to%20discuss%20a%20monthly%20analytics%20retainer%20or%20custom%20scope." target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold text-brand hover:underline">
-                    Discuss Retainer on WhatsApp →
-                </a>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] px-5 py-4 font-mono text-[11px] text-mist">
+                <span>Monthly analytics retainers: <strong class="text-ivory">₹15k</strong> Basic · <strong class="text-ivory">₹35k</strong> Advanced · <strong class="text-ivory">₹75k</strong> Strategic · Enterprise</span>
+                <a href="https://wa.me/917979021873?text=Hi%20Adarsh%2C%20I%20would%20like%20to%20discuss%20a%20monthly%20analytics%20retainer%20or%20custom%20scope." target="_blank" rel="noopener noreferrer" class="text-mint hover:underline">Discuss on WhatsApp →</a>
             </div>
         </section>
 
         <!-- DIGITAL KITS -->
-        <section id="kits" class="py-16 border-b border-line scroll-mt-16">
-            <div class="mb-8">
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-gold">Digital Products · One-Time Purchase</p>
-                <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Ready-to-Use Kits &amp; Workbooks</h2>
+        <section id="kits" class="section-rule py-20 scroll-mt-16">
+            <div class="mb-10">
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">02 · Digital Products</p>
+                <h2 class="mt-2 font-serif text-4xl tracking-[-0.015em] text-ivory sm:text-5xl">Buy once. <span class="italic text-mist">Use forever.</span></h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <article class="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6">
+            <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <article class="editorial-card flex flex-col justify-between rounded-2xl p-7">
                     <div>
-                        <span class="rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">macOS Toolkit</span>
-                        <h3 class="mt-3 text-xl font-bold text-ink">OBS Mac Creator Kit (v1.0)</h3>
-                        <p class="mt-1 font-mono text-xl font-bold text-brand">₹749 <span class="text-xs font-normal text-muted">/ $9 launch price</span></p>
-                        <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                            Pre-built <strong>OBS Float.app</strong> (turns webcam LED off when idle + live-only scene switcher bar), automatic ~60% post-recording HEVC archiver, WhatsApp/Telegram compressor, 4K broadcast overlays + Swift source, and Apple Silicon OBS cheat sheet.
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-mint">macOS Creator Toolkit</span>
+                            <span class="font-mono text-lg font-semibold text-mint">₹749 <span class="text-xs font-normal text-dim">/ $9</span></span>
+                        </div>
+                        <h3 class="mt-4 font-serif text-3xl text-ivory">OBS Mac Creator Kit <span class="text-xl text-dim">v1.0</span></h3>
+                        <p class="mt-3 text-sm leading-relaxed text-mist">
+                            Pre-built <strong class="text-ivory">OBS Float.app</strong> (LED-off privacy lock + live-only scene switcher bar), automatic ~60% post-recording HEVC archiver, WhatsApp/Telegram compressor, 4K broadcast overlays + Swift source, and Apple Silicon OBS cheat sheet.
                         </p>
                     </div>
-                    <div class="mt-6 flex flex-wrap gap-2.5">
-                        <button type="button" data-item="OBS Mac Creator Kit (v1.0)" data-price="749" class="buy-btn rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800">
-                            Buy Now (₹749) →
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                        <button type="button" data-item="OBS Mac Creator Kit (v1.0)" data-price="749" class="buy-btn rounded-full bg-ivory px-5 py-2.5 text-xs font-semibold text-bg hover:bg-white">
+                            Buy Kit · ₹749 →
                         </button>
-                        <a href="https://github.com/adarshkumar6341/obs-studio-guide" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-white px-4 py-2.5 font-mono text-xs text-muted hover:text-ink">
-                            Free Guide ↗
-                        </a>
+                        <a href="https://github.com/adarshkumar6341/obs-studio-guide" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-dim hover:text-ivory transition-colors">Read Free Guide ↗</a>
                     </div>
                 </article>
 
-                <article class="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6">
+                <article class="editorial-card flex flex-col justify-between rounded-2xl p-7">
                     <div>
-                        <span class="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-gold">10-Page PDF Workbook</span>
-                        <h3 class="mt-3 text-xl font-bold text-ink">Options Trading Playbook &amp; Workbook</h3>
-                        <p class="mt-1 font-mono text-xl font-bold text-gold">₹299 <span class="text-xs font-normal text-muted">/ $5 launch price</span></p>
-                        <p class="mt-2.5 text-sm leading-relaxed text-muted">
-                            Print-ready A4 field guide covering underlying candles, the 4 Price × OI quadrants, ΔOI live execution flowchart, printable 30-second checklist, position-sizing sheet, 10-trade journal, and weekly scorecard. <em>Strictly educational — no tips or calls.</em>
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-amber">10-Page Print PDF</span>
+                            <span class="font-mono text-lg font-semibold text-amber">₹299 <span class="text-xs font-normal text-dim">/ $5</span></span>
+                        </div>
+                        <h3 class="mt-4 font-serif text-3xl text-ivory">Options Playbook &amp; Workbook</h3>
+                        <p class="mt-3 text-sm leading-relaxed text-mist">
+                            Print-ready A4 field guide: underlying candle anatomy, 4 Price × OI quadrants, ΔOI live execution flowchart, 30-second pre-trade checklist, risk-sizing sheet, 10-trade journal, and weekly scorecard. <em class="text-ivory/75">Pure education — no tips or calls.</em>
                         </p>
                     </div>
-                    <div class="mt-6 flex flex-wrap gap-2.5">
-                        <button type="button" data-item="Options Trading Playbook & Workbook (PDF)" data-price="299" class="buy-btn rounded-xl bg-ink px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800">
-                            Buy PDF (₹299) →
+                    <div class="mt-7 flex flex-wrap items-center gap-3">
+                        <button type="button" data-item="Options Trading Playbook & Workbook (PDF)" data-price="299" class="buy-btn rounded-full bg-ivory px-5 py-2.5 text-xs font-semibold text-bg hover:bg-white">
+                            Buy PDF · ₹299 →
                         </button>
-                        <a href="https://github.com/adarshkumar6341/options-trading-playbook" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-white px-4 py-2.5 font-mono text-xs text-muted hover:text-ink">
-                            GitHub Repo ↗
-                        </a>
+                        <a href="https://github.com/adarshkumar6341/options-trading-playbook" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-dim hover:text-ivory transition-colors">GitHub Repo ↗</a>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- SELECTED WORK (PROOF) -->
-        <section id="work" class="py-16 border-b border-line scroll-mt-16">
-            <div class="mb-8 flex flex-wrap items-end justify-between gap-2">
+        <!-- SELECTED WORK -->
+        <section id="work" class="section-rule py-20 scroll-mt-16">
+            <div class="mb-10 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-brand">Open-Source Proof</p>
-                    <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Built &amp; Shipped</h2>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-mint">03 · Proof of Work</p>
+                    <h2 class="mt-2 font-serif text-4xl tracking-[-0.015em] text-ivory sm:text-5xl">Built &amp; <span class="italic text-mist">shipped in the open.</span></h2>
                 </div>
-                <a href="https://github.com/adarshkumar6341" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-muted hover:text-ink">All repos on GitHub ↗</a>
+                <a href="https://github.com/adarshkumar6341" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-dim hover:text-mint transition-colors">github.com/adarshkumar6341 ↗</a>
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <a href="https://github.com/adarshkumar6341/obs-float-controller" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50">
-                    <div class="flex items-center justify-between"><span class="font-mono text-[10px] uppercase tracking-wider text-brand">Swift · AppKit</span><span class="text-xs text-muted group-hover:text-ink">↗</span></div>
-                    <h3 class="mt-2 font-bold text-ink">OBS Float Controller</h3>
-                    <p class="mt-1 text-sm text-muted">Floating macOS pill with live-only scene switcher bar, auto mic/cam control, and hardware LED-off privacy lock.</p>
+                <a href="https://github.com/adarshkumar6341/obs-float-controller" target="_blank" rel="noopener noreferrer" class="editorial-card group rounded-2xl p-6">
+                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]"><span class="text-mint">Swift · AppKit</span><span class="text-dim group-hover:text-ivory">↗</span></div>
+                    <h3 class="mt-3 text-lg font-semibold text-ivory">OBS Float Controller</h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-mist">Floating macOS pill with live-only scene switcher bar, auto mic/cam control, and hardware LED-off privacy lock.</p>
                 </a>
-                <a href="https://github.com/adarshkumar6341/gravity-voice" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50">
-                    <div class="flex items-center justify-between"><span class="font-mono text-[10px] uppercase tracking-wider text-brand">Python · Local AI</span><span class="text-xs text-muted group-hover:text-ink">↗</span></div>
-                    <h3 class="mt-2 font-bold text-ink">Gravity Voice</h3>
-                    <p class="mt-1 text-sm text-muted">Private on-device macOS wake-word voice assistant powered by faster-whisper and streaming CLI sessions.</p>
+                <a href="https://github.com/adarshkumar6341/gravity-voice" target="_blank" rel="noopener noreferrer" class="editorial-card group rounded-2xl p-6">
+                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]"><span class="text-mint">Python · Local AI</span><span class="text-dim group-hover:text-ivory">↗</span></div>
+                    <h3 class="mt-3 text-lg font-semibold text-ivory">Gravity Voice</h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-mist">On-device macOS wake-word voice assistant powered by faster-whisper and streaming CLI sessions.</p>
                 </a>
-                <a href="https://github.com/adarshkumar6341/indexpulse-trader" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50">
-                    <div class="flex items-center justify-between"><span class="font-mono text-[10px] uppercase tracking-wider text-gold">macOS · Markets</span><span class="text-xs text-muted group-hover:text-ink">↗</span></div>
-                    <h3 class="mt-2 font-bold text-ink">IndexPulse &amp; MorningEdge Brief</h3>
-                    <p class="mt-1 text-sm text-muted">Native menu bar telemetry for NIFTY, BANK NIFTY, SENSEX, XAU/USD, global cues, CPR &amp; Floor Pivots.</p>
+                <a href="https://github.com/adarshkumar6341/indexpulse-trader" target="_blank" rel="noopener noreferrer" class="editorial-card group rounded-2xl p-6">
+                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]"><span class="text-amber">macOS · Markets</span><span class="text-dim group-hover:text-ivory">↗</span></div>
+                    <h3 class="mt-3 text-lg font-semibold text-ivory">IndexPulse &amp; MorningEdge Brief</h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-mist">Native menu bar telemetry for NIFTY, BANK NIFTY, SENSEX, XAU/USD, global cues, CPR &amp; Floor Pivots.</p>
                 </a>
-                <a href="https://github.com/adarshkumar6341/netpulse-menubar" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50">
-                    <div class="flex items-center justify-between"><span class="font-mono text-[10px] uppercase tracking-wider text-ink">macOS · Utility</span><span class="text-xs text-muted group-hover:text-ink">↗</span></div>
-                    <h3 class="mt-2 font-bold text-ink">NetPulse Menu Bar &amp; OBS Guide</h3>
-                    <p class="mt-1 text-sm text-muted">Live Wi-Fi/bandwidth telemetry app plus full open-source macOS recording &amp; 60% auto-archiving scripts.</p>
+                <a href="https://github.com/adarshkumar6341/netpulse-menubar" target="_blank" rel="noopener noreferrer" class="editorial-card group rounded-2xl p-6">
+                    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]"><span class="text-mist">macOS · Utility</span><span class="text-dim group-hover:text-ivory">↗</span></div>
+                    <h3 class="mt-3 text-lg font-semibold text-ivory">NetPulse &amp; OBS Guide</h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-mist">Live Wi-Fi/bandwidth telemetry app plus full open-source macOS recording &amp; 60% auto-archiving scripts.</p>
                 </a>
             </div>
         </section>
 
-        <!-- EDUCATION -->
-        <section id="education" class="py-16 border-b border-line scroll-mt-16">
+        <!-- CREDENTIALS -->
+        <section id="education" class="section-rule py-20 scroll-mt-16">
+            <div class="mb-10">
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">04 · Foundation</p>
+                <h2 class="mt-2 font-serif text-4xl tracking-[-0.015em] text-ivory sm:text-5xl">Academic <span class="italic text-mist">credentials.</span></h2>
+            </div>
+
+            <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+                <div class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline">
+                    <span class="sm:col-span-3 font-mono text-xs text-mint">ISI Kolkata</span>
+                    <div class="sm:col-span-9">
+                        <h3 class="font-serif text-2xl text-ivory">PGDSMA — Statistical Methods &amp; Analytics</h3>
+                        <p class="mt-1 text-sm text-mist">Postgraduate training in statistical inference, stochastic processes, regression, time-series forecasting &amp; empirical analytics.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline">
+                    <span class="sm:col-span-3 font-mono text-xs text-amber">IISER Mohali</span>
+                    <div class="sm:col-span-9">
+                        <h3 class="font-serif text-2xl text-ivory">BS-MS Dual Degree in Mathematics</h3>
+                        <p class="mt-1 text-sm text-mist">Five-year integrated curriculum spanning real &amp; complex analysis, probability theory, topology &amp; optimization.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline">
+                    <span class="sm:col-span-3 font-mono text-xs text-dim">Sainik School Tilaiya</span>
+                    <div class="sm:col-span-9">
+                        <h3 class="font-serif text-2xl text-ivory">Senior Secondary &amp; Secondary Schooling</h3>
+                        <p class="mt-1 text-sm text-mist">Residential schooling anchored in daily discipline, foundational mathematics &amp; resilience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHANNELS & BROKER LINKS -->
+        <section id="trading" class="section-rule py-20 scroll-mt-16">
             <div class="mb-8">
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-gold">Academic Foundation</p>
-                <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Credentials</h2>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-mint">05 · Channels &amp; Platforms</p>
+                <h2 class="mt-2 font-serif text-4xl tracking-[-0.015em] text-ivory sm:text-5xl">TradeCraft &amp; <span class="italic text-mist">education.</span></h2>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div class="rounded-2xl border border-emerald-200 bg-surface p-5">
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">ISI Kolkata</span>
-                    <h3 class="mt-2 font-bold text-ink">PGDSMA</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">Post Graduate Diploma in Statistical Methods and Analytics — inference, regression, time-series &amp; stochastic modeling.</p>
-                </div>
-                <div class="rounded-2xl border border-amber-200 bg-surface p-5">
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-gold">IISER Mohali</span>
-                    <h3 class="mt-2 font-bold text-ink">BS-MS in Mathematics</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">5-year integrated dual degree — real &amp; complex analysis, probability theory, topology &amp; optimization.</p>
-                </div>
-                <div class="rounded-2xl border border-line bg-surface p-5">
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">Alumnus</span>
-                    <h3 class="mt-2 font-bold text-ink">Sainik School Tilaiya</h3>
-                    <p class="mt-1 text-xs leading-relaxed text-muted">Secondary &amp; senior secondary residential schooling rooted in discipline, mathematics &amp; resilience.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- TRADING & CHANNELS -->
-        <section id="trading" class="py-16 border-b border-line scroll-mt-16">
-            <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
-                <div>
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-brand">TradeCraft · Market Education</p>
-                    <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Channels &amp; Broker Platforms</h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 mb-6">
-                <a href="https://www.youtube.com/channel/UCkim_bo_hwQniiegkRzhzmA" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50">
-                    <span class="font-mono text-[10px] uppercase tracking-wider text-brand">YouTube · Live Analysis</span>
-                    <h3 class="mt-1.5 font-bold text-ink">TradeCraft (NIFTY · BANK NIFTY · SENSEX) ↗</h3>
-                    <p class="mt-1 text-sm text-muted">Educational market structure, candlestick context, OI / ΔOI reading, and risk-first execution.</p>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 mb-5">
+                <a href="https://www.youtube.com/channel/UCkim_bo_hwQniiegkRzhzmA" target="_blank" rel="noopener noreferrer" class="editorial-card group rounded-2xl p-6">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-mint">YouTube · Live Markets</span>
+                    <h3 class="mt-2 font-serif text-2xl text-ivory">TradeCraft · Live Analysis <span class="text-dim group-hover:text-mint">↗</span></h3>
+                    <p class="mt-1.5 text-sm text-mist">NIFTY, BANK NIFTY &amp; SENSEX — structure, candlestick context, OI / ΔOI &amp; risk-first execution.</p>
                 </a>
-                <a href="https://www.youtube.com/@I_Adarsh_kumar" target="_blank" rel="noopener noreferrer" class="rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-gold/50">
-                    <span class="font-mono text-[10px] uppercase tracking-wider text-gold">YouTube · Personal</span>
-                    <h3 class="mt-1.5 font-bold text-ink">@I_Adarsh_kumar ↗</h3>
-                    <p class="mt-1 text-sm text-muted">Mathematics, statistics, macOS tooling, essays, and builder vlogs.</p>
+                <a href="https://www.youtube.com/@I_Adarsh_kumar" target="_blank" rel="noopener noreferrer" class="editorial-card group rounded-2xl p-6">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-amber">YouTube · Personal</span>
+                    <h3 class="mt-2 font-serif text-2xl text-ivory">@I_Adarsh_kumar <span class="text-dim group-hover:text-amber">↗</span></h3>
+                    <p class="mt-1.5 text-sm text-mist">Mathematics, statistics, macOS tooling, essays &amp; builder vlogs.</p>
                 </a>
             </div>
 
-            <div class="rounded-2xl border border-line bg-white p-5">
+            <div class="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink">Platforms I Use (Referral Links)</span>
-                    <span class="font-mono text-[10px] text-muted">Affiliate disclosure: may earn a small referral credit at no extra cost</span>
+                    <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/90">Platforms I Use (Referral Links)</span>
+                    <span class="font-mono text-[10px] text-dim">Affiliate disclosure: may earn referral credit at no extra cost</span>
                 </div>
                 <div class="flex flex-wrap gap-2.5 text-xs font-medium">
-                    <a href="https://zerodha.com/open-account?c=WRA625" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-surface px-4 py-2 text-ink hover:border-brand/50">Zerodha Kite ↗</a>
-                    <a href="https://join.dhan.co/?invite=PSPID97959" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-surface px-4 py-2 text-ink hover:border-brand/50">Dhan ↗</a>
-                    <a href="https://signup.fyers.in/" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-line bg-surface px-4 py-2 text-ink hover:border-brand/50">Fyers ↗</a>
+                    <a href="https://zerodha.com/open-account?c=WRA625" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-ivory hover:border-mint/50 hover:text-mint transition-colors">Zerodha Kite ↗</a>
+                    <a href="https://join.dhan.co/?invite=PSPID97959" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-ivory hover:border-mint/50 hover:text-mint transition-colors">Dhan ↗</a>
+                    <a href="https://signup.fyers.in/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-ivory hover:border-mint/50 hover:text-mint transition-colors">Fyers ↗</a>
                 </div>
-                <p class="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900">
-                    <strong>Educational Disclaimer:</strong> Not a SEBI-registered Investment Adviser or Research Analyst. All market content, videos, and workbooks are strictly for education — not buy/sell calls, tips, or financial advice.
+                <p class="mt-4 rounded-xl border border-amber/25 bg-amber/[0.06] px-4 py-2.5 text-xs leading-relaxed text-amber-200/90">
+                    <strong>Educational Disclaimer:</strong> Not a SEBI-registered Investment Adviser or Research Analyst. All videos, charts, and workbooks are strictly for education — not buy/sell calls, tips, or financial advice.
                 </p>
             </div>
         </section>
 
         <!-- WRITING -->
-        <section id="writing" class="py-16 border-b border-line scroll-mt-16">
-            <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <section id="writing" class="section-rule py-20 scroll-mt-16">
+            <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <div>
-                    <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-gold">Notes &amp; Reflections</p>
-                    <h2 class="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Selected Writing</h2>
+                    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-amber">06 · Essays &amp; Notes</p>
+                    <h2 class="mt-2 font-serif text-4xl tracking-[-0.015em] text-ivory sm:text-5xl">Selected <span class="italic text-mist">writing.</span></h2>
                 </div>
                 <div id="writing-filters" class="flex flex-wrap gap-1.5"></div>
             </div>
@@ -445,35 +504,35 @@
         </section>
 
         <!-- CONTACT -->
-        <section id="contact" class="py-16 scroll-mt-16">
-            <div class="rounded-3xl border border-emerald-200 bg-emerald-50/50 p-7 sm:p-10 text-center">
-                <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-brand">Direct Contact</p>
-                <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Let's work on something real.</h2>
-                <p class="mx-auto mt-2 max-w-xl text-sm text-muted">
-                    Send a short message with what you're trying to fix or build — usually replies within a few hours (IST).
+        <section id="contact" class="section-rule py-20 scroll-mt-16">
+            <div class="relative overflow-hidden rounded-3xl border border-mint/25 bg-gradient-to-br from-mint/[0.09] via-card to-bg p-8 sm:p-12 text-center">
+                <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-mint">Direct Contact</p>
+                <h2 class="mt-3 font-serif text-4xl text-ivory sm:text-5xl">Let's build something <span class="italic text-mint">sharp.</span></h2>
+                <p class="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-mist">
+                    Send a short note about your setup, research problem, or app idea. I usually reply within a few hours (IST).
                 </p>
-                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-                    <a href="https://wa.me/917979021873?text=Hi%20Adarsh%2C%20I%20visited%20your%20website%20and%20want%20to%20discuss%20a%20project%20or%20kit." target="_blank" rel="noopener noreferrer" class="rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800">
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://wa.me/917979021873?text=Hi%20Adarsh%2C%20I%20visited%20your%20website%20and%20want%20to%20discuss%20a%20project%20or%20kit." target="_blank" rel="noopener noreferrer" class="rounded-full bg-ivory px-7 py-3 text-sm font-semibold text-bg transition-colors hover:bg-white">
                         WhatsApp Adarsh →
                     </a>
-                    <button id="copy-email-btn" type="button" class="rounded-xl border border-line bg-white px-5 py-3 font-mono text-xs font-medium text-ink transition-colors hover:border-brand/50 hover:text-brand">
+                    <button id="copy-email-btn" type="button" class="rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 font-mono text-xs text-ivory transition-colors hover:border-mint/50 hover:text-mint">
                         Copy contact@adarshkumar6341.com
                     </button>
                 </div>
-                <div class="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs text-muted">
-                    <a href="https://wa.me/qr/AGHD5YKUBQRNK1" target="_blank" rel="noopener noreferrer" class="hover:text-ink">WhatsApp QR ↗</a>
-                    <a href="https://github.com/adarshkumar6341" target="_blank" rel="noopener noreferrer" class="hover:text-ink">GitHub ↗</a>
-                    <a href="https://www.instagram.com/topological_manifold/" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Instagram ↗</a>
-                    <a href="https://t.me/ADARSHKUMAR6341" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Telegram ↗</a>
-                    <a href="https://x.com/adarsh6340" target="_blank" rel="noopener noreferrer" class="hover:text-ink">X ↗</a>
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] text-dim">
+                    <a href="https://wa.me/qr/AGHD5YKUBQRNK1" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">WhatsApp QR ↗</a>
+                    <a href="https://github.com/adarshkumar6341" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">GitHub ↗</a>
+                    <a href="https://www.instagram.com/topological_manifold/" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">Instagram ↗</a>
+                    <a href="https://t.me/ADARSHKUMAR6341" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">Telegram ↗</a>
+                    <a href="https://x.com/adarsh6340" target="_blank" rel="noopener noreferrer" class="hover:text-ivory">X ↗</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-line py-6 text-center font-mono text-xs text-muted">
+    <footer class="border-t border-white/[0.07] py-7 font-mono text-[11px] text-dim">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-6">
-            <span>© 2026 Adarsh Kumar</span>
+            <span>© 2026 Adarsh Kumar · TradeCraft</span>
             <span>contact@adarshkumar6341.com</span>
         </div>
     </footer>
@@ -481,36 +540,36 @@
     <!-- UPI CHECKOUT DRAWER -->
     <div id="pay-backdrop" class="drawer-backdrop"></div>
     <aside id="pay-drawer" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="pay-title">
-        <div class="flex items-center justify-between border-b border-line px-6 py-4">
+        <div class="flex items-center justify-between border-b border-white/[0.09] px-6 py-4">
             <div>
-                <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-brand">Direct UPI Checkout</p>
-                <h2 id="pay-title" class="text-base font-bold text-ink">Service / Kit</h2>
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-mint">Direct UPI Checkout</p>
+                <h2 id="pay-title" class="font-serif text-2xl text-ivory">Service / Kit</h2>
             </div>
-            <button id="pay-close" type="button" aria-label="Close checkout" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-muted hover:text-ink">✕</button>
+            <button id="pay-close" type="button" aria-label="Close checkout" class="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-mist hover:text-ivory">✕</button>
         </div>
         <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
-            <div class="flex items-center justify-between rounded-2xl border border-line bg-surface p-4">
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-4">
                 <div>
-                    <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Amount Payable</p>
-                    <p id="pay-amount" class="font-mono text-2xl font-bold text-ink">₹2,999</p>
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-dim">Amount Payable</p>
+                    <p id="pay-amount" class="font-mono text-2xl font-semibold text-ivory">₹2,999</p>
                 </div>
-                <a id="pay-upi-link" href="#" class="rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-800">Open UPI App →</a>
+                <a id="pay-upi-link" href="#" class="rounded-full bg-mint px-4 py-2.5 text-xs font-semibold text-bg hover:bg-emerald-300">Open UPI App →</a>
             </div>
 
-            <div class="rounded-2xl border border-line bg-white p-4 text-center">
-                <img src="upi-qr.png" alt="UPI QR code for Adarsh Kumar" class="mx-auto h-48 w-48 rounded-xl border border-line object-contain">
+            <div class="rounded-2xl border border-white/10 bg-white p-4 text-center">
+                <img src="upi-qr.png" alt="UPI QR code for Adarsh Kumar" class="mx-auto h-48 w-48 rounded-lg object-contain">
                 <div class="mt-3 flex items-center justify-center gap-2">
-                    <code class="rounded-lg bg-elevated px-3 py-1.5 font-mono text-xs text-ink">adarsh6341@okaxis</code>
-                    <button id="copy-upi-btn" type="button" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-[11px] font-medium text-muted hover:text-ink">Copy</button>
+                    <code class="rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-xs text-slate-900">adarsh6341@okaxis</code>
+                    <button id="copy-upi-btn" type="button" class="rounded-lg border border-slate-300 px-2.5 py-1.5 font-mono text-[11px] font-medium text-slate-700 hover:bg-slate-100">Copy</button>
                 </div>
             </div>
 
-            <form id="pay-confirm-form" class="space-y-3 rounded-2xl border border-line bg-surface p-4">
-                <p class="font-mono text-[10px] font-semibold uppercase tracking-widest text-ink">After Paying — Confirm on WhatsApp</p>
-                <input id="buyer-name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
-                <input id="buyer-utr" type="text" required placeholder="UPI Transaction ID / UTR (or 'Will share screenshot')" class="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none">
-                <textarea id="buyer-note" rows="2" placeholder="Brief note (Mac model, deadline, or delivery email)" class="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm focus:border-brand focus:outline-none"></textarea>
-                <button type="submit" class="w-full rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white hover:bg-slate-800">Send Confirmation on WhatsApp →</button>
+            <form id="pay-confirm-form" class="space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-ivory/90">After Paying — Confirm on WhatsApp</p>
+                <input id="buyer-name" type="text" required placeholder="Your Name" class="w-full rounded-xl border border-white/12 bg-bg px-3.5 py-2.5 text-sm text-ivory placeholder:text-dim focus:border-mint focus:outline-none">
+                <input id="buyer-utr" type="text" required placeholder="UPI Transaction ID / UTR (or 'Will share screenshot')" class="w-full rounded-xl border border-white/12 bg-bg px-3.5 py-2.5 text-sm text-ivory placeholder:text-dim focus:border-mint focus:outline-none">
+                <textarea id="buyer-note" rows="2" placeholder="Brief note (Mac model, deadline, or delivery email)" class="w-full rounded-xl border border-white/12 bg-bg px-3.5 py-2.5 text-sm text-ivory placeholder:text-dim focus:border-mint focus:outline-none"></textarea>
+                <button type="submit" class="w-full rounded-full bg-ivory px-4 py-3 text-sm font-semibold text-bg hover:bg-white">Send Confirmation on WhatsApp →</button>
             </form>
         </div>
     </aside>
@@ -518,13 +577,13 @@
     <!-- ARTICLE READER DRAWER -->
     <div id="reader-backdrop" class="drawer-backdrop"></div>
     <aside id="reader-drawer" class="drawer-panel" style="max-width:680px" role="dialog" aria-modal="true" aria-labelledby="reader-title">
-        <div class="flex items-center justify-between border-b border-line px-6 py-4">
-            <span id="reader-meta" class="font-mono text-[11px] uppercase tracking-wider text-muted"></span>
-            <button id="reader-close" type="button" aria-label="Close reader" class="rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-muted hover:text-ink">✕</button>
+        <div class="flex items-center justify-between border-b border-white/[0.09] px-6 py-4">
+            <span id="reader-meta" class="font-mono text-[11px] uppercase tracking-[0.14em] text-mint"></span>
+            <button id="reader-close" type="button" aria-label="Close reader" class="rounded-lg border border-white/15 bg-white/[0.04] px-2.5 py-1.5 text-xs text-mist hover:text-ivory">✕</button>
         </div>
-        <div class="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
-            <h2 id="reader-title" class="text-2xl font-bold tracking-tight text-ink sm:text-3xl"></h2>
-            <div id="reader-body" class="reader-prose mt-6"></div>
+        <div class="flex-1 overflow-y-auto px-6 py-7 sm:px-9">
+            <h2 id="reader-title" class="font-serif text-3xl leading-tight text-ivory sm:text-4xl"></h2>
+            <div id="reader-body" class="reader-prose mt-7"></div>
         </div>
     </aside>
 
@@ -535,7 +594,6 @@
             const WHATSAPP = '917979021873';
             const EMAIL = 'contact@adarshkumar6341.com';
 
-            // Mobile menu
             const mobileBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
             mobileBtn?.addEventListener('click', () => {
@@ -547,7 +605,6 @@
                 mobileBtn.setAttribute('aria-expanded', 'false');
             }));
 
-            // Copy email
             const copyEmailBtn = document.getElementById('copy-email-btn');
             copyEmailBtn?.addEventListener('click', async () => {
                 try { await navigator.clipboard.writeText(EMAIL); } catch (_) {}
@@ -555,7 +612,6 @@
                 setTimeout(() => { copyEmailBtn.textContent = 'Copy ' + EMAIL; }, 2200);
             });
 
-            // Copy UPI
             const copyUpiBtn = document.getElementById('copy-upi-btn');
             copyUpiBtn?.addEventListener('click', async () => {
                 try { await navigator.clipboard.writeText(UPI_ID); } catch (_) {}
@@ -563,7 +619,6 @@
                 setTimeout(() => { copyUpiBtn.textContent = 'Copy'; }, 2000);
             });
 
-            // Checkout drawer
             const payBackdrop = document.getElementById('pay-backdrop');
             const payDrawer = document.getElementById('pay-drawer');
             const payTitle = document.getElementById('pay-title');
@@ -602,7 +657,6 @@
                 window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
             });
 
-            // Writing & Reader Drawer
             const posts = Array.isArray(window.POSTS) ? window.POSTS : (typeof POSTS !== 'undefined' ? POSTS : []);
             const filtersEl = document.getElementById('writing-filters');
             const listEl = document.getElementById('writing-list');
@@ -628,7 +682,6 @@
             }
             readerBackdrop.addEventListener('click', closeReader);
             document.getElementById('reader-close').addEventListener('click', closeReader);
-
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') { closePay(); closeReader(); }
             });
@@ -636,7 +689,7 @@
             function renderWriting() {
                 const cats = ['All', ...new Set(posts.map(p => p.category))];
                 filtersEl.innerHTML = cats.map(c =>
-                    `<button type="button" data-cat="${c}" class="rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors ${c === activeCat ? 'border-ink bg-ink text-white' : 'border-line bg-surface text-muted hover:text-ink'}">${c}</button>`
+                    `<button type="button" data-cat="${c}" class="rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${c === activeCat ? 'border-mint/60 bg-mint/15 text-mint' : 'border-white/10 bg-white/[0.03] text-dim hover:text-ivory'}">${c}</button>`
                 ).join('');
                 filtersEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
                     activeCat = b.dataset.cat;
@@ -648,11 +701,11 @@
                 shown.forEach(p => {
                     const card = document.createElement('button');
                     card.type = 'button';
-                    card.className = 'text-left rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/50';
+                    card.className = 'editorial-card text-left rounded-2xl p-6';
                     card.innerHTML = `
-                        <p class="font-mono text-[10px] uppercase tracking-wider text-muted">${p.category} · ${p.date}</p>
-                        <h3 class="mt-1.5 font-bold text-ink">${p.title}</h3>
-                        <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-muted">${p.summary}</p>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-dim">${p.category} · ${p.date}</p>
+                        <h3 class="mt-2 font-serif text-2xl leading-snug text-ivory">${p.title}</h3>
+                        <p class="mt-2 text-xs sm:text-sm leading-relaxed text-mist">${p.summary}</p>
                     `;
                     card.addEventListener('click', () => openReader(p));
                     listEl.appendChild(card);
